@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model StravaActivity {
+  id            String    @id @default(cuid())
+  stravaId      BigInt    @unique
+  name          String
+  type          String
+  subtype       String?
+  distance      Float     @map("dist")
+  duration      Int
+  movingTime    Int       @map("moving_time")
+  elapsed       Int
+  totalElevation Float    @map("total_elevation_gain")
+  averageSpeed  Float     @map("avg_speed")
+  maxSpeed      Float     @map("max_speed")
+  averagePace   Float?    @map("avg_pace")
+  maxHeartRate  Int?      @map("max_heartrate")
+  averageHeartRate Int?   @map("avg_heartrate")
+  calories      Int?
+  startDate     DateTime  @map("start_date")
+  startLatitude Float?    @map("start_lat")
+  startLongitude Float?   @map("start_lng")
+  timezone      String?
+  description   String?
+  athleteId     BigInt    @map("athlete_id")
+  trainingType  String    @map("training_type")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  @@map("strava_activities")
+}
